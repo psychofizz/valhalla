@@ -24,3 +24,7 @@ La ultima vez que jugamos, la parte que encontre mas divertida fue la exploracio
 ## Instrucciones de Descarga
 
 [Sigan este link](/docs/install)
+
+Para ver la información de esta versión.
+
+[Sigan este link](/docs/version/v1.0.0-beta.1)

@@ -18,14 +18,14 @@ const noticias = allNewsPosts.slice(0, 10).map(post => {
     titulo: post.frontmatter.title, 
     descripcion: post.frontmatter.description,
     fecha: `${month}/${day}`,
-    url: postUrl // Usamos la URL que acabamos de construir
+    url: postUrl
   };
 });
 ---
 
-<div class="w-full bg-gray-900 border border-gray-800">
-  <div class="bg-yellow-500 px-4 py-2">
-    <h2 class="text-black text-xl font-black tracking-wider uppercase">EVENTOS</h2>
+<div class="w-full bg-gray-900/20 border border-gray-800/20 rounded-lg">
+  <div class="bg-yellow-500/70 px-4 py-2 rounded-t-lg">
+    <h2 class="text-black text-xl font-black tracking-wider uppercase">Noticias</h2>
   </div>
   
   <div class="h-96 overflow-y-auto p-4">
@@ -34,18 +34,18 @@ const noticias = allNewsPosts.slice(0, 10).map(post => {
         <li>
           <a 
             href={item.url}
-            class="block p-4 bg-gray-800 hover:bg-gray-700 transition-colors border border-gray-700 hover:border-yellow-500 cursor-pointer"
+            class="block p-4 bg-gray-800/30 hover:bg-gray-700/30 transition-colors border border-gray-700/20 hover:border-yellow-500 rounded-lg cursor-pointer"
           >
             <div class="flex justify-between items-start mb-2">
               <h3 class="text-white font-bold text-sm flex-1 pr-2">
                 {item.titulo}
               </h3>
-              <span class="text-xs text-gray-400 flex-shrink-0 bg-gray-900 px-3 py-1">
+              <span class="text-xs text-gray-200 flex-shrink-0 bg-gray-900/20 px-3 py-1 rounded">
                 {item.fecha}
               </span>
             </div>
             {item.descripcion && (
-              <p class="text-gray-400 text-xs mt-2">
+              <p class="text-gray-200 text-xs mt-2">
                 {item.descripcion}
               </p>
             )}
@@ -54,4 +54,4 @@ const noticias = allNewsPosts.slice(0, 10).map(post => {
       ))}
     </ul>
   </div>
-</div>  
+</div>
