@@ -1,43 +1,56 @@
-# Astro Starter Kit: Minimal
+![](/public/images/logo-principal.png)
 
-```sh
-npm create astro@latest -- --template minimal
+Tretors Valhalla es la página web oficial del proyecto, asi hay un lugar central de noticias, actualizaciones de mods y otra informacion.
+---
+## Tecnologías utilizadas
+
+- [Astro](https://astro.build/)
+- [Tailwind CSS](https://tailwindcss.com/) para diseño y responsive
+- [TypeScript](https://www.typescriptlang.org/)
+
+---
+
+## Instalación y desarrollo
+
+1. Clona el repositorio:
+
+   ```bash
+   git clone https://github.com/psychofizz/valhalla.git
+   cd valhalla
+   ```
+2. 
+    Arranca el proyecto con 
+    ```
+    npm run dev
+    ```
+3. Disfruta
+
+
+## Estructura del proyecto
+```
+/src
+  /components     # Componentes reutilizables
+  /layouts        # Layouts base para páginas
+  /pages          # Páginas principales
+  /styles         # Archivos CSS y Tailwind config
+/content           # Colecciones de Astro para noticias, versiones, etc.
+/public            # Imágenes, iconos y assets estáticos
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Contribuciones
 
-## 🚀 Project Structure
+Haz un fork del repositorio.
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+Crea una rama para tu feature o fix:
 ```
+git checkout -b navidad-2025
+```
+Realiza commits claros:
+```
+git commit -m "Agrega nueva seccion de navidad"
+```
+Haz push y abre un Pull Request.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Licencia
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Este proyecto está bajo la licencia MIT.
