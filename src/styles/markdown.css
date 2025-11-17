@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+.markdown-content {
+  color: rgb(209 213 219);
+  line-height: 1.75;
+}
+
+/* Headings */
+.markdown-content h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1.5rem;
+  margin-top: 3rem;
+  line-height: 1.2;
+}
+
+.markdown-content h2 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1.25rem;
+  margin-top: 2.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgb(55 65 81);
+  line-height: 1.3;
+}
+
+.markdown-content h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+  line-height: 1.4;
+}
+
+.markdown-content h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.markdown-content h5,
+.markdown-content h6 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+}
+
+/* Paragraphs */
+.markdown-content p {
+  color: rgb(209 213 219);
+  margin-bottom: 1.5rem;
+  line-height: 1.75;
+}
+
+/* Links */
+.markdown-content a {
+  color: rgb(96 165 250);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.markdown-content a:hover {
+  color: rgb(147 197 253);
+  text-decoration: underline;
+}
+
+/* Strong/Bold */
+.markdown-content strong {
+  color: white;
+  font-weight: 600;
+}
+
+/* Emphasis/Italic */
+.markdown-content em {
+  font-style: italic;
+  color: rgb(229 231 235);
+}
+
+/* Code */
+.markdown-content code {
+  color: rgb(96 165 250);
+  background-color: rgb(31 41 55);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  font-family: ui-monospace, monospace;
+}
+
+.markdown-content pre {
+  background-color: rgb(31 41 55);
+  border: 1px solid rgb(55 65 81);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+}
+
+.markdown-content pre code {
+  background-color: transparent;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+/* Lists */
+.markdown-content ul,
+.markdown-content ol {
+  color: rgb(209 213 219);
+  margin-bottom: 1.5rem;
+  margin-left: 1.5rem;
+}
+
+.markdown-content li {
+  margin-bottom: 0.5rem;
+}
+
+.markdown-content ul {
+  list-style-type: disc;
+}
+
+.markdown-content ol {
+  list-style-type: decimal;
+}
+
+/* Blockquotes */
+.markdown-content blockquote {
+  border-left: 4px solid rgb(59 130 246);
+  background-color: rgb(31 41 55);
+  padding: 1rem 1.5rem;
+  border-radius: 0 0.25rem 0.25rem 0;
+  color: rgb(209 213 219);
+  margin-bottom: 1.5rem;
+}
+
+/* Images */
+.markdown-content img {
+  border-radius: 0.5rem;
+  border: 1px solid rgb(55 65 81);
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem 0;
+}
+
+/* Horizontal Rule */
+.markdown-content hr {
+  border-color: rgb(55 65 81);
+  margin: 2.5rem 0;
+}
+
+/* Tables */
+.markdown-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.markdown-content thead {
+  border-bottom: 1px solid rgb(55 65 81);
+}
+
+.markdown-content th {
+  text-align: left;
+  padding: 0.75rem 1rem;
+  color: white;
+  font-weight: 600;
+}
+
+.markdown-content td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid rgb(31 41 55);
+  color: rgb(209 213 219);
+}

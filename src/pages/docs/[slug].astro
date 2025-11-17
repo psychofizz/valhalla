@@ -1,0 +1,130 @@
+---
+// src/pages/docs/[...slug].astro
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import '../../styles/markdown.css';
+
+export async function getStaticPaths() {
+  const docs = await getCollection('docs');
+  return docs.map(doc => ({
+    params: { slug: doc.slug },
+    props: { doc },
+  }));
+}
+
+const { doc } = Astro.props;
+const { Content } = await doc.render();
+
+// Get all docs for sidebar navigation
+const allDocs = await getCollection('docs');
+const docsByCategory = allDocs.reduce((acc, d) => {
+  const category = d.data.category || 'General';
+  if (!acc[category]) {
+    acc[category] = [];
+  }
+  acc[category].push(d);
+  return acc;
+}, {} as Record<string, typeof allDocs>);
+---
+
+<BaseLayout title={`${doc.data.title} - Valhalla Docs`}>
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Sidebar Navigation -->
+    <aside class="lg:w-64 bg-gray-800 border-r border-gray-700 lg:sticky lg:top-0 lg:h-screen overflow-y-auto">
+      <div class="p-6">
+        <a href="/docs" class="flex items-center gap-2 text-white hover:text-blue-400 transition-colors mb-6">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+          </svg>
+          <span class="font-medium">Volver a Docs</span>
+        </a>
+
+        <nav class="space-y-6">
+          {Object.entries(docsByCategory).map(([category, categoryDocs]) => (
+            <div>
+              <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">
+                {category}
+              </h3>
+              <ul class="space-y-1">
+                {categoryDocs.map((d) => (
+                  <li>
+                    <a
+                      href={`/docs/${d.slug}`}
+                      class={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors ${
+                        d.slug === doc.slug
+                          ? 'bg-blue-600 text-white'
+                          : 'text-gray-300 hover:bg-gray-700 hover:text-white'
+                      }`}
+                    >
+                      <span class="text-lg">{d.data.emoji}</span>
+                      <span class="flex-1 truncate">{d.data.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Header -->
+        <header class="mb-12">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-5xl">{doc.data.emoji}</span>
+            <div>
+              <span class="inline-block px-3 py-1 text-xs font-medium bg-blue-600 text-white rounded-full mb-2">
+                {doc.data.category || 'General'}
+              </span>
+              <h1 class="text-4xl font-bold text-white">
+                {doc.data.title}
+              </h1>
+            </div>
+          </div>
+          
+          {doc.data.description && (
+            <p class="text-xl text-gray-400 mt-4">
+              {doc.data.description}
+            </p>
+          )}
+
+          {doc.data.image && (
+            <div class="mt-8 rounded-lg overflow-hidden border border-gray-700">
+              <img 
+                src={doc.data.image} 
+                alt={doc.data.title}
+                class="w-full h-auto"
+              />
+            </div>
+          )}
+        </header>
+
+        <!-- Document Content -->
+        <div class="markdown-content">
+          <Content />
+        </div>
+
+        <!-- Footer Navigation -->
+        <footer class="mt-16 pt-8 border-t border-gray-700">
+          <div class="flex justify-between items-center">
+            <a href="/docs" class="text-blue-400 hover:text-blue-300 transition-colors flex items-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+              </svg>
+              Volver al índice
+            </a>
+            <a href="#top" class="text-gray-400 hover:text-white transition-colors flex items-center gap-2">
+              Volver arriba
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+              </svg>
+            </a>
+          </div>
+        </footer>
+      </article>
+    </main>
+  </div>
+</BaseLayout>

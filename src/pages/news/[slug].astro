@@ -1,0 +1,79 @@
+---
+import type { MarkdownInstance } from 'astro';
+import NewsLayout from '../../layouts/PostLayout.astro';
+
+export async function getStaticPaths() {
+  const modules = import.meta.glob<MarkdownInstance<any>>('/src/content/news/*.md', { eager: true });
+
+  return Object.entries(modules).map(([file, post]) => {
+    const fileName = file.split('/').pop()!;
+    const slug = fileName.replace('.md', '');
+
+    return {
+      params: { slug },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+
+// Now TypeScript understands these properties
+const { title, description, date, image } = post.frontmatter;
+const { Content } = post;
+
+// Format date
+const dateObj = new Date(date);
+const month = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+const day = String(dateObj.getUTCDate()).padStart(2, '0');
+const year = dateObj.getUTCFullYear();
+const formattedDate = `${day}/${month}/${year}`;
+---
+
+
+<NewsLayout
+  title={title}
+  description={description}
+  image={image}
+  formattedDate={formattedDate}
+>
+  <Content />
+</NewsLayout>
+
+<style is:global>
+  .prose-invert h2, .prose-invert h3 {
+    color: #eab308;
+    margin-top: 1.5em;
+    margin-bottom: 0.5em;
+  }
+  .prose-invert a {
+    color: #fde047;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .prose-invert a:hover {
+    color: #eab308;
+    text-decoration: none;
+  }
+  .prose-invert strong {
+    color: #fef08a;
+  }
+  .prose-invert blockquote {
+    border-left-color: #eab308;
+    background-color: #1f2937;
+    padding: 0.75em 1.25em;
+    border-radius: 0.375rem;
+    color: #d1d5db;
+  }
+  .prose-invert img {
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    margin-top: 2em;
+    margin-bottom: 2em;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+    height: auto;
+  }
+</style>

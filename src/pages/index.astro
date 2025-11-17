@@ -1,16 +1,119 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Noticias from '../components/News.astro';
+import PieDePagina from '../components/Footer.astro';
+import { getCollection } from 'astro:content'; 
 
+// 1️⃣ Get all versions
+const allVersions = await getCollection('version-info');
+
+// 2️⃣ Sort by date descending
+const sortedVersions = allVersions.sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+// 3️⃣ Pick newest
+const newestVersion = sortedVersions[0];
+
+// 4️⃣ Generate dynamic URL using custom slug or Astro-generated slug
+const newestVersionUrl = newestVersion ? `/docs/version/${newestVersion.slug}` : '#';
+
+// 5️⃣ Background logic
+const fondos = [
+  '/images/background/bg1.jpg',
+  '/images/background/bg2.jpg',
+  '/images/background/bg3.jpg',
+  '/images/background/bg4.jpg',
+  '/images/background/bg5.jpg',
+  '/images/background/bg6.jpg'
+];
+const fondoInicial = fondos[Math.floor(Math.random() * fondos.length)];
 ---
+<BaseLayout title="Tretors Valhalla">
+  <div class="min-h-screen lg:h-screen w-full flex flex-col relative lg:overflow-hidden">
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+    <div
+      id="background-layer"
+      class="fixed inset-0 z-0 bg-gradient-to-br from-purple-900 via-blue-900 to-indigo-900 transition-all duration-1000 ease-in-out"
+      style={`background-image: url('${fondoInicial}'); background-size: cover; background-position: center; background-repeat: no-repeat;`}
+    ></div>
+
+    <div class="fixed inset-0 z-0 bg-black opacity-30"></div>
+
+    <main class="relative z-10 flex flex-col lg:flex-row flex-grow p-2 sm:p-6 lg:p-4 gap-4 lg:h-full lg:overflow-hidden">
+
+      <div class="flex flex-col justify-start w-full lg:w-1/3 max-w-sm lg:mb-0">
+        <div class="space-y-4">
+          <img src="/images/logo-principal.png" alt="Logo Principal del Juego" class="w-32 h-auto drop-shadow-2xl" onerror="this.style.display='none';">
+          <img src="/images/logo-submarca.png" alt="Logo Submarca del Juego" class="w-64 h-auto drop-shadow-2xl" onerror="this.style.display='none';">
+
+          <!-- Dynamic latest version link -->
+          <a href={newestVersionUrl} class="inline-block bg-black bg-opacity-50 text-white text-xs font-semibold px-4 py-1.5 rounded-full backdrop-blur-sm hover:bg-opacity-75 transition-colors">
+            Información de Versión
+          </a>
+        </div>
+
+        <div class="w-full lg:mt-4 max-w-full sm:max-w-md lg:max-w-xs mx-auto lg:mx-0 hidden lg:block overflow-hidden">
+          <Noticias />
+        </div>
+      </div>
+
+      <div class="flex-grow flex flex-col lg:justify-between">
+        <div class="block lg:hidden w-full max-w-full sm:max-w-md lg:max-w-xs mx-auto lg:mx-0">
+          <Noticias />
+        </div>
+
+<div class="mt-6 lg:mt-0 lg:absolute lg:bottom-8 lg:right-8 flex flex-col space-y-4">
+    <a href="/docs">
+        <button class="group w-full sm:mt-6 lg:w-auto bg-gray-700 text-gray-300 border-2 border-gray-600 text-2xl lg:text-xl font-mono tracking-wider py-4 lg:py-3 px-8 lg:px-12 rounded-lg shadow-inner shadow-gray-500/30 hover:bg-gray-600 hover:text-white hover:border-gray-500 transition-all duration-300 ease-in-out transform hover:scale-105 flex items-center justify-center gap-3">
+            <svg class="w-6 h-6 lg:w-5 lg:h-5 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            Ver documentación
+        </button>
+    </a>
+    
+    <a href="/docs/install">
+        <button class="group w-full sm:mt-6 lg:w-auto bg-gradient-to-r from-cyan-500 to-cyan-400 text-black border-2 border-cyan-300 text-2xl lg:text-xl font-mono tracking-wider py-4 lg:py-3 px-8 lg:px-12 rounded-lg shadow-lg shadow-cyan-500/70 hover:from-yellow-400 hover:to-yellow-300 hover:border-yellow-300 hover:shadow-yellow-400/90 transition-all duration-300 ease-in-out transform hover:scale-110 flex items-center justify-center gap-3 relative overflow-hidden">
+            <span class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></span>
+            <svg class="w-7 h-7 lg:w-6 lg:h-6 relative z-10 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span class="relative z-10">INICIAR LA AVENTURA</span>
+        </button>
+    </a>
+</div>
+      </div>
+    </main>
+
+    <PieDePagina />
+  </div>
+
+  <script define:vars={{ fondos }}>
+    let currentIndex = 0;
+    const backgroundLayer = document.getElementById('background-layer');
+
+    const fondoInicialMatch = backgroundLayer.style.backgroundImage.match(/url\(['"]?([^'"]+)['"]?\)/);
+    if (fondoInicialMatch) {
+      const fondoInicialUrl = fondoInicialMatch[1];
+      currentIndex = fondos.findIndex(f => fondoInicialUrl.includes(f));
+      if (currentIndex === -1) currentIndex = 0;
+    }
+
+    function cambiarFondo() {
+      backgroundLayer.style.opacity = '0';
+      setTimeout(() => {
+        currentIndex = (currentIndex + 1) % fondos.length;
+        backgroundLayer.style.backgroundImage = `url('${fondos[currentIndex]}')`;
+        backgroundLayer.style.opacity = '1';
+      }, 500); 
+    }
+
+    setInterval(cambiarFondo, 5000);
+
+    fondos.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+    });
+  </script>
+</BaseLayout>

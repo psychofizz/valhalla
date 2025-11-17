@@ -1,0 +1,57 @@
+---
+const allNewsPosts = await Astro.glob('/src/content/news/*.md');
+
+allNewsPosts.sort((a, b) => new Date(b.frontmatter.date).getTime() - new Date(a.frontmatter.date).getTime());
+
+const noticias = allNewsPosts.slice(0, 10).map(post => {
+  const dateObj = new Date(post.frontmatter.date);
+  const month = String(dateObj.getUTCMonth() + 1).padStart(2, '0');
+  const day = String(dateObj.getUTCDate()).padStart(2, '0');
+
+  const fileName = post.file?.split('/').pop() ?? '';
+  
+  const slug = fileName ? fileName.replace(/\.md$/, '') : '';
+
+  const postUrl = slug ? `/news/${slug}` : '#';
+
+  return {
+    titulo: post.frontmatter.title, 
+    descripcion: post.frontmatter.description,
+    fecha: `${month}/${day}`,
+    url: postUrl // Usamos la URL que acabamos de construir
+  };
+});
+---
+
+<div class="w-full bg-gray-900 border border-gray-800">
+  <div class="bg-yellow-500 px-4 py-2">
+    <h2 class="text-black text-xl font-black tracking-wider uppercase">EVENTOS</h2>
+  </div>
+  
+  <div class="h-96 overflow-y-auto p-4">
+    <ul class="space-y-3">
+      {noticias && noticias.map(item => (
+        <li>
+          <a 
+            href={item.url}
+            class="block p-4 bg-gray-800 hover:bg-gray-700 transition-colors border border-gray-700 hover:border-yellow-500 cursor-pointer"
+          >
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="text-white font-bold text-sm flex-1 pr-2">
+                {item.titulo}
+              </h3>
+              <span class="text-xs text-gray-400 flex-shrink-0 bg-gray-900 px-3 py-1">
+                {item.fecha}
+              </span>
+            </div>
+            {item.descripcion && (
+              <p class="text-gray-400 text-xs mt-2">
+                {item.descripcion}
+              </p>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>  
